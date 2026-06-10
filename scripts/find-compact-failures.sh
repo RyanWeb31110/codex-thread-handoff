@@ -54,11 +54,12 @@ app_log_dir="${CODEX_APP_LOG_DIR:-$HOME/Library/Logs/com.openai.codex}"
 sessions_dir="$codex_home/sessions"
 
 file_mtime() {
-  stat -f '%m' "$1" 2>/dev/null || stat -c '%Y' "$1" 2>/dev/null || echo 0
+  stat -c '%Y' "$1" 2>/dev/null || stat -f '%m' "$1" 2>/dev/null || echo 0
 }
 
 file_mtime_human() {
-  date -r "$1" '+%Y-%m-%d %H:%M:%S %z' 2>/dev/null || echo "未知"
+  epoch="$(file_mtime "$1")"
+  date -d "@$epoch" '+%Y-%m-%d %H:%M:%S %z' 2>/dev/null || date -r "$epoch" '+%Y-%m-%d %H:%M:%S %z' 2>/dev/null || echo "未知"
 }
 
 candidate_files() {

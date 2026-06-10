@@ -63,6 +63,12 @@ Scan a longer window:
 bash ~/.codex/skills/thread-handoff/scripts/find-compact-failures.sh --hours 72
 ```
 
+Emit machine-readable JSON for automation:
+
+```bash
+bash ~/.codex/skills/thread-handoff/scripts/find-compact-failures.sh --json
+```
+
 Generate a handoff prompt from a repository root:
 
 ```bash
@@ -87,6 +93,7 @@ bash ~/.codex/skills/thread-handoff/scripts/collect-handoff.sh "继续原线程�
 
 - [Use cases](docs/use-cases.md)
 - [FAQ](docs/faq.md)
+- [llms.txt](llms.txt)
 
 ## Safety Notes
 

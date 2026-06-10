@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check shell syntax
+        run: bash -n scripts/collect-handoff.sh scripts/find-compact-failures.sh
+
+      - name: Test failure scanner output
+        run: |
+          set -euo pipefail
+          fixture="$(mktemp -d)"
+          mkdir -p "$fixture/codex/sessions" "$fixture/logs"
+          printf '%s\n' \
+            '2026-06-10T10:00:00Z 正在重新连接5/5' \
+            '2026-06-10T10:00:02Z stream disconnected before completion: error sending request for url' \
+            > "$fixture/logs/stream-test.log"
+
+          CODEX_HOME="$fixture/codex" CODEX_APP_LOG_DIR="$fixture/logs" \
+            bash scripts/find-compact-failures.sh > "$fixture/scan.md"
+          grep -q '最近 Codex compact/断流失败候选' "$fixture/scan.md"
+          grep -q '正在重新连接5/5' "$fixture/scan.md"
+
+          CODEX_HOME="$fixture/codex" CODEX_APP_LOG_DIR="$fixture/logs" \
+            bash scripts/find-compact-failures.sh --json > "$fixture/scan.json"
+          python -m json.tool "$fixture/scan.json" >/dev/null
+          grep -q 'stream disconnected before completion' "$fixture/scan.json"

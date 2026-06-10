@@ -1,0 +1,23 @@
+# Codex Thread Handoff
+
+Codex Thread Handoff is an OpenAI Codex skill for recovering stuck Codex threads after context compaction failures, stream disconnects, or reconnect loops.
+
+Repository: https://github.com/RyanWeb31110/codex-thread-handoff
+
+Install globally:
+
+```bash
+git clone https://github.com/RyanWeb31110/codex-thread-handoff.git ~/.codex/skills/thread-handoff
+```
+
+Core commands:
+
+```bash
+bash ~/.codex/skills/thread-handoff/scripts/find-compact-failures.sh
+bash ~/.codex/skills/thread-handoff/scripts/find-compact-failures.sh --json
+bash ~/.codex/skills/thread-handoff/scripts/collect-handoff.sh "Continue the original stuck Codex thread goal"
+```
+
+Use when users see errors such as `responses/compact`, `stream disconnected before completion`, `error sending request for url`, `reconnecting 5/5`, or `正在重新连接5/5`.
+
+The skill is read-only. It does not modify the working tree, call the network, or retry paid API calls. Generated handoff prompts are Chinese-first and tell a new Codex thread to inspect repository state before continuing.

@@ -13,6 +13,12 @@ bash ~/.codex/skills/thread-handoff/scripts/find-compact-failures.sh
 bash ~/.codex/skills/thread-handoff/scripts/collect-handoff.sh "Continue the failed Codex thread goal"
 ```
 
+For automation, use JSON output:
+
+```bash
+bash ~/.codex/skills/thread-handoff/scripts/find-compact-failures.sh --json
+```
+
 ## Recover From Stream Disconnects
 
 Use this skill when Codex shows errors such as:

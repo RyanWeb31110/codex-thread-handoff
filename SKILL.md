@@ -74,6 +74,12 @@ bash ~/.codex/skills/thread-handoff/scripts/find-compact-failures.sh
 bash ~/.codex/skills/thread-handoff/scripts/find-compact-failures.sh --hours 72
 ```
 
+输出机器可读 JSON：
+
+```bash
+bash ~/.codex/skills/thread-handoff/scripts/find-compact-failures.sh --json
+```
+
 ## 接力 Prompt 结构
 
 ```text

@@ -1,0 +1,3 @@
+display_name: Codex Thread Handoff
+short_description: Recover stuck Codex threads after compact, stream disconnect, or reconnect failures.
+default_prompt: 使用 thread-handoff 扫描最近 24 小时 Codex compact/断流失败候选，并为我生成新线程接力 prompt。

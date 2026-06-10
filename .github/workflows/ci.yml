@@ -25,10 +25,12 @@ jobs:
 
           CODEX_HOME="$fixture/codex" CODEX_APP_LOG_DIR="$fixture/logs" \
             bash scripts/find-compact-failures.sh > "$fixture/scan.md"
+          cat "$fixture/scan.md"
           grep -q '最近 Codex compact/断流失败候选' "$fixture/scan.md"
           grep -q '正在重新连接5/5' "$fixture/scan.md"
 
           CODEX_HOME="$fixture/codex" CODEX_APP_LOG_DIR="$fixture/logs" \
             bash scripts/find-compact-failures.sh --json > "$fixture/scan.json"
-          python -m json.tool "$fixture/scan.json" >/dev/null
+          cat "$fixture/scan.json"
+          python3 -m json.tool "$fixture/scan.json" >/dev/null
           grep -q 'stream disconnected before completion' "$fixture/scan.json"
